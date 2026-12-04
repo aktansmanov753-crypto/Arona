@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aroma Coffee & Bakery — Меню жана Заказ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #faf7f2;
+      color: #1f1a17;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28">
+
+  <!-- Демо эскертмеси -->
+  <div class="bg-amber-950 text-amber-100 text-xs py-2 px-4 text-center">
+    ☕ Демо-сайт: Кафе жана кофеканалар үчүн — кардарлар менюну тандап, түз WhatsApp'ка заказ жөнөтө алат
+  </div>
+
+  <!-- Негизги контейнер -->
+  <div class="max-w-xl mx-auto px-4 pt-5">
+
+    <!-- Кафе башчысы / Профиль -->
+    <header class="bg-gradient-to-br from-amber-900 via-amber-800 to-stone-900 text-white rounded-3xl p-6 shadow-lg mb-5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-300/30 flex items-center justify-center text-3xl shrink-0">
+            ☕
+          </div>
+          <div>
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider bg-amber-400/20 text-amber-200 px-2.5 py-0.5 rounded-full mb-1">
+              Кофекана &amp; Наабайкана
+            </span>
+            <h1 class="text-2xl font-extrabold tracking-tight">Aroma Coffee &amp; Bakery</h1>
+            <p class="text-sm text-amber-100/85 mt-0.5">
+              Күн сайын таза дандан даярдалган кофе жана жылуу круассандар
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-100/90">
+        <span>🕒 Күн сайын: 08:00 – 23:00</span>
+        <span>📍 Бишкек ш., Эркиндик бульвары, 45</span>
+        <span class="inline-flex items-center gap-1 text-emerald-300 font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Ачык
+        </span>
+      </div>
+    </header>
+
+    <!-- Категориялар фильтри -->
+    <div id="category-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-4">
+      <!-- JS аркылуу түзүлөт -->
+    </div>
+
+    <!-- Меню тизмеси -->
+    <div id="menu-list" class="space-y-3">
+      <!-- JS аркылуу түзүлөт -->
+    </div>
+
+    <!-- Алуу ыкмасы (Самовывоз / Жеткирүү) -->
+    <section class="mt-6 bg-white rounded-2xl p-4 border border-stone-200/80 shadow-sm">
+      <h2 class="text-sm font-bold text-stone-800 mb-2.5">Заказды алуу ыкмасы</h2>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" id="type-pickup" onclick="setOrderType('Өзү алып кетүү (Самовывоз)')" class="order-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-amber-700 bg-amber-50 text-amber-900 transition">
+          🚶 Өзү алып кетүү
+        </button>
+        <button type="button" id="type-delivery" onclick="setOrderType('Жеткирүү (Доставка)')" class="order-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-stone-200 bg-white text-stone-600 hover:border-stone-300 transition">
+          🛵 Жеткирүү кызматы
+        </button>
+      </div>
+      <input id="customer-note" type="text" placeholder="Кошумча каалоо (мисалы: кантсыз, стол №3 же дарек)..." class="mt-3 w-full text-sm px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 focus:outline-none focus:border-amber-700" />
+    </section>
+
+  </div>
+
+  <!-- Төмөнкү заказ панели -->
+  <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-stone-200 shadow-2xl z-40">
+    <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div>
+        <div class="text-xs text-stone-500">
+          Тандалды: <span id="cart-count" class="font-bold text-stone-800">0</span> даана
+        </div>
+        <div id="cart-total" class="text-lg font-black text-amber-900">0 сом</div>
+      </div>
+      <button type="button" onclick="sendToWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm px-5 py-3 rounded-2xl shadow-md transition flex items-center gap-2">
+        <span>WhatsApp'ка заказ</span>
+        <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Модалдык терезе (Заказ текстин текшерүү / көчүрүү) -->
+  <div id="order-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-lg font-extrabold text-stone-900">Заказ даяр!</h3>
+        <button type="button" onclick="closeModal()" class="text-stone-400 hover:text-stone-700 text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-stone-500 mb-3">
+        Төмөнкү заказ тексти көчүрүлдү. WhatsApp ачылганда жөнөтүп коюңуз:
+      </p>
+      <textarea id="order-preview" rows="7" readonly class="w-full text-xs p-3 rounded-2xl bg-stone-100 border border-stone-200 text-stone-800 focus:outline-none"></textarea>
+      <div class="mt-4 flex gap-2 justify-end">
+        <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">
+          Жабуу
+        </button>
+        <a id="wa-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition">
+          WhatsApp'ты ачуу
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Кафенин WhatsApp номери (эл аралык форматта, '+' белгиси жок, мисалы: 996555000000)
+    const SHOP_WHATSAPP = "996555123456";
+    const SHOP_NAME = "Aroma Coffee & Bakery";
+
+    const categories = ["Баары", "Кофе", "Десерттер", "Суусундуктар"];
+
+    const menuItems = [
+      { id: 1, category: "Кофе", name: "Классикалык Капучино", desc: "Назик сүт көбүгү менен эспрессо (250 мл)", price: 180, emoji: "☕" },
+      { id: 2, category: "Кофе", name: "Карамель Латте", desc: "Жыпар жыттуу карамель сиробу кошулган латте", price: 210, emoji: "🤎" },
+      { id: 3, category: "Кофе", name: "Айс Американо", desc: "Муз менен сергитүүчү таза кофе (350 мл)", price: 160, emoji: "🧊" },
+      { id: 4, category: "Десерттер", name: "Майлуу Круассан", desc: "Сырткы катмары кытырак, ичи жумшак классика", price: 150, emoji: "🥐" },
+      { id: 5, category: "Десерттер", name: "Сан-Себастьян Чизкейги", desc: "Назик быштак текстурасындагы популярдуу десерт", price: 260, emoji: "🍰" },
+      { id: 6, category: "Суусундуктар", name: "Цитрус Лимонады", desc: "Лимон, апельсин жана жалбыз кошулган суусундук", price: 190, emoji: "🍋" }
+    ];
+
+    let activeCategory = "Баары";
+    let cart = {}; // { [id]: quantity }
+    let orderType = "Өзү алып кетүү (Самовывоз)";
+
+    function renderCategories() {
+      const container = document.getElementById("category-tabs");
+      container.innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button type="button" onclick="selectCategory('${cat}')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${
+            isActive
+              ? "bg-amber-900 text-white shadow-sm"
+              : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-100"
+          }">
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const list = document.getElementById("menu-list");
+      const filtered = activeCategory === "Баары"
+        ? menuItems
+        : menuItems.filter(item => item.category === activeCategory);
+
+      list.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-sm flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center text-2xl shrink-0">
+                ${item.emoji}
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-bold text-stone-900 text-sm sm:text-base truncate">${item.name}</h3>
+                <p class="text-xs text-stone-500 line-clamp-2 mt-0.5">${item.desc}</p>
+                <div class="text-sm font-extrabold text-amber-900 mt-1.5">${item.price} сом</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${qty > 0 ? `
+                <button type="button" onclick="updateQty(${item.id}, -1)" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-base flex items-center justify-center transition">
+                  −
+                </button>
+                <span class="w-6 text-center text-sm font-extrabold text-stone-900">${qty}</span>
+              ` : ""}
+              <button type="button" onclick="updateQty(${item.id}, 1)" class="h-8 ${qty > 0 ? "w-8" : "px-3"} rounded-xl bg-amber-800 hover:bg-amber-900 text-white font-bold text-xs flex items-center justify-center transition">
+                ${qty > 0 ? "+" : "+ Кошуу"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+      renderMenu();
+      updateCartSummary();
+    }
+
+    function updateCartSummary() {
+      let count = 0;
+      let total = 0;
+      for (const [idStr, qty] of Object.entries(cart)) {
+        const item = menuItems.find(m => m.id === Number(idStr));
+        if (item) {
+          count += qty;
+          total += item.price * qty;
+        }
+      }
+      document.getElementById("cart-count").textContent = count;
+      document.getElementById("cart-total").textContent = `${total.toLocaleString()} сом`;
+    }
+
+    function setOrderType(type) {
+      orderType = type;
+      const pickupBtn = document.getElementById("type-pickup");
+      const deliveryBtn = document.getElementById("type-delivery");
+
+      if (type.includes("Өзү")) {
+        pickupBtn.className = "order-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-amber-700 bg-amber-50 text-amber-900 transition";
+        deliveryBtn.className = "order-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-stone-200 bg-white text-stone-600 hover:border-stone-300 transition";
+      } else {
+        deliveryBtn.className = "order-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-amber-700 bg-amber-50 text-amber-900 transition";
+        pickupBtn.className = "order-type-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-stone-200 bg-white text-stone-600 hover:border-stone-300 transition";
+      }
+    }
+
+    function sendToWhatsApp() {
+      const entries = Object.entries(cart);
+      if (entries.length === 0) {
+        alert("Сураныч, алгач менюдан жок дегенде бир нерсе тандаңыз.");
+        return;
+      }
+
+      let total = 0;
+      const lines = entries.map(([idStr, qty]) => {
+        const item = menuItems.find(m => m.id === Number(idStr));
+        const sub = item.price * qty;
+        total += sub;
+        return `• ${item.name} x${qty} — ${sub} сом`;
+      });
+
+      const note = document.getElementById("customer-note").value.trim();
+      let message = `Саламатсызбы! [${SHOP_NAME}] үчүн заказ:\n\n${lines.join("\n")}\n\nЖалпы сумма: ${total.toLocaleString()} сом\nАлуу ыкмасы: ${orderType}`;
+      if (note) {
+        message += `\nЭскертме: ${note}`;
+      }
+
+      navigator.clipboard?.writeText(message).catch(() => {});
+
+      const waUrl = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`;
+      document.getElementById("order-preview").value = message;
+      document.getElementById("wa-link").href = waUrl;
+
+      const modal = document.getElementById("order-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("order-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    renderCategories();
+    renderMenu();
+    updateCartSummary();
+  </script>
+</body>
+</html>
